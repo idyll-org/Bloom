@@ -30,7 +30,7 @@ Bloom = { git = "https://github.com/idyll-org/Bloom", branch = "main" }
 
 ## Use
 
-```idyll
+```idris
 use Bloom (Style, style, bold, withFg, Ansi, Red, paint, render, renderReset)
 
 warning : Style

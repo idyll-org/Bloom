@@ -19,7 +19,7 @@ style = Style { fg = Nothing, bg = Nothing, underline = Nothing, effects = plain
 -- The sequence that turns every style off.
 @pub
 reset : String
-reset = "\U1B[0m"
+reset = "\U0000001B[0m"
 
 @pub
 withFg : Maybe Color -> Style -> Style

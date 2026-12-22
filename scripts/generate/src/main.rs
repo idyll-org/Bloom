@@ -86,7 +86,7 @@ fn long_literal(text: &str, width: usize) -> String {
             '$' => out.push_str("\\$"),
             ' '..='~' => out.push(c),
             _ => {
-                let _ = write!(out, "\\U{:X}", u32::from(c));
+                let _ = write!(out, "\\U{:08X}", u32::from(c));
             }
         }
     }

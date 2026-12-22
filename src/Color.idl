@@ -13,21 +13,21 @@ use Std.Bool (not)
 @derive(PartialEq)
 data AnsiColor
   = Black
-    | Red
-    | Green
-    | Yellow
-    | Blue
-    | Magenta
-    | Cyan
-    | White
-    | BrightBlack
-    | BrightRed
-    | BrightGreen
-    | BrightYellow
-    | BrightBlue
-    | BrightMagenta
-    | BrightCyan
-    | BrightWhite
+  | Red
+  | Green
+  | Yellow
+  | Blue
+  | Magenta
+  | Cyan
+  | White
+  | BrightBlack
+  | BrightRed
+  | BrightGreen
+  | BrightYellow
+  | BrightBlue
+  | BrightMagenta
+  | BrightCyan
+  | BrightWhite
 
 -- A colour: one of the sixteen, one of the 256 of the xterm palette (0 to
 -- 255), or red, green and blue, each 0 to 255.
@@ -100,7 +100,7 @@ isBright : AnsiColor -> Bool
 isBright c = ansiIndex c >= 8
 
 escape : String -> String
-escape body = "\U1B[${body}m"
+escape body = "\U0000001B[${body}m"
 
 -- The sequence that sets the text colour to `c`.
 @pub

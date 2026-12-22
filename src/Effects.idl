@@ -13,17 +13,17 @@ use Std.String as S
 @pub
 data Effect
   = Bold
-    | Dimmed
-    | Italic
-    | Underline
-    | DoubleUnderline
-    | CurlyUnderline
-    | DottedUnderline
-    | DashedUnderline
-    | Blink
-    | Invert
-    | Hidden
-    | Strikethrough
+  | Dimmed
+  | Italic
+  | Underline
+  | DoubleUnderline
+  | CurlyUnderline
+  | DottedUnderline
+  | DashedUnderline
+  | Blink
+  | Invert
+  | Hidden
+  | Strikethrough
 
 -- A set of effects.
 @pub
@@ -101,7 +101,7 @@ effectCode e =
 -- The sequence that turns the effect on.
 @pub
 renderEffect : Effect -> String
-renderEffect e = "\U1B[${effectCode e}m"
+renderEffect e = "\U0000001B[${effectCode e}m"
 
 bits : Effects -> Int
 bits es = case es of { Effects b -> b }

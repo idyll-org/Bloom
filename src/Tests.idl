@@ -214,7 +214,7 @@ examples u =
   let
     warning = bold (withFg (Just (Ansi Red)) style)
   in let
-    a = assertEq (paint warning "careful") "\U1B[1m\U1B[31mcareful\U1B[0m" "paint"
+    a = assertEq (paint warning "careful") "\U0000001B[1m\U0000001B[31mcareful\U0000001B[0m" "paint"
   in let
     b = assertEq (paint style "plain") "plain" "plain"
   in assertEq (effectsDebug (effectsOf (V.fromList #[

@@ -5,7 +5,7 @@
 --   use Bloom (style, bold, withFg, Ansi, Red, render, renderReset, paint)
 --
 --   warning = bold (withFg (Just (Ansi Red)) style)
---   paint warning "careful"  -- "\U1B[1m\U1B[31mcareful\U1B[0m"
+--   paint warning "careful"  -- "\U0000001B[1m\U0000001B[31mcareful\U0000001B[0m"
 
 @pub
 use Bloom.Color.*

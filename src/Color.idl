@@ -82,7 +82,9 @@ ansiIndex c =
 -- `Ansi256Color::into_ansi`.
 @pub
 ansiFromIndex : Int -> Maybe AnsiColor
-ansiFromIndex i = if i < 0 then Nothing else V.get ansiColors i
+ansiFromIndex i
+  | i < 0 = Nothing
+  | otherwise = V.get ansiColors i
 
 -- `c`, made bright if `yes`, or made plain if not.
 @pub

@@ -116,7 +116,9 @@ render s =
 -- style, which turned nothing on.
 @pub
 renderReset : Style -> String
-renderReset s = if isPlain s then "" else reset
+renderReset s
+  | isPlain s = ""
+  | otherwise = reset
 
 -- `text` in the style `s`, with the style turned off after it.
 @pub

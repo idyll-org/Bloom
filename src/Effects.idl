@@ -149,7 +149,9 @@ removeEffects es other = Effects (bitAnd (bits es) (bitNot (bits other)))
 -- `es` with the effects of `other` added if `enable`, taken out if not.
 @pub
 setEffects : Effects -> Effects -> Bool -> Effects
-setEffects es other enable = if enable then insertEffects es other else removeEffects es other
+setEffects es other enable
+  | enable = insertEffects es other
+  | otherwise = removeEffects es other
 
 -- The effects in `es`, in order.
 @pub

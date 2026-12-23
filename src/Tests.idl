@@ -18,7 +18,9 @@ byte i = Std.Maybe.withDefault 0 (S.byteAt cases i)
 
 @terminating
 numFrom : Int -> Int -> Int -> Int -> Int
-numFrom i n k acc = if k >= n then acc else numFrom i n (k + 1) (acc * 64 + (byte (i + k) - 48))
+numFrom i n k acc
+  | k >= n = acc
+  | otherwise = numFrom i n (k + 1) (acc * 64 + (byte (i + k) - 48))
 
 -- A base-64 number of `n` digits at `i`, and where the next field starts.
 num : Int -> Int -> (Int, Int)
@@ -62,7 +64,9 @@ effectsOfStyle : Style -> Effects
 effectsOfStyle s = case s of { Style { effects = es } -> es }
 
 flag : Bool -> Int
-flag b = if b then 1 else 0
+flag b
+  | b = 1
+  | otherwise = 0
 
 -- Kind 0: a style, and its effects combined with another set.
 styleCase : Int -> (List String, List String, Int)
@@ -194,10 +198,10 @@ runCase i =
 -- (expected, actual), last first.
 @terminating
 check : Int -> Int -> List (List String, List String) -> (Int, List (List String, List String))
-check i n bad =
-  if i >= S.byteLength cases
-    then (n, bad)
-    else case runCase i of
+check i n bad
+  | i >= S.byteLength cases = (n, bad)
+  | otherwise =
+    case runCase i of
       (want, got, next) -> check next (n + 1) (if want == got then bad else (want, got) :: bad)
 
 -- The number of cases, and the first few where the port differs.

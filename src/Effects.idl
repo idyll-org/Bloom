@@ -161,7 +161,7 @@ effectsList es = V.filter (hasEffect es) allEffects
 -- The sequences that turn on every effect in `es`.
 @pub
 renderEffects : Effects -> String
-renderEffects es = S.join "" (V.toList (V.map renderEffect (effectsList es)))
+renderEffects es = es |> effectsList |> V.map renderEffect |> V.toList |> S.join ""
 
 -- `es` as the crate's `Debug` prints it: `Effects(BOLD | ITALIC)`.
 @pub

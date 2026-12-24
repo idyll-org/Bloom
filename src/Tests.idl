@@ -35,20 +35,18 @@ ansiAt i = Std.Maybe.withDefault Black (ansiFromIndex i)
 
 -- A colour, perhaps, and where it ends.
 readColor : Int -> (Maybe Color, Int)
-readColor i =
-  let
+readColor i
+  | fst kind == 0 = (Nothing, snd kind)
+  | fst kind == 1 = let a = num (snd kind) 1 in (Just (Ansi (ansiAt (fst a))), snd a)
+  | fst kind == 2 = let n = num (snd kind) 2 in (Just (Ansi256 (fst n)), snd n)
+  | otherwise =
+    let
+      r = num (snd kind) 2
+      g = num (snd r) 2
+      b = num (snd g) 2
+    in (Just (Rgb (fst r) (fst g) (fst b)), snd b)
+  where
     kind = num i 1
-  in if fst kind == 0
-    then (Nothing, snd kind)
-    else if fst kind == 1
-      then let a = num (snd kind) 1 in (Just (Ansi (ansiAt (fst a))), snd a)
-      else if fst kind == 2
-        then let n = num (snd kind) 2 in (Just (Ansi256 (fst n)), snd n)
-        else let
-          r = num (snd kind) 2
-          g = num (snd r) 2
-          b = num (snd g) 2
-        in (Just (Rgb (fst r) (fst g) (fst b)), snd b)
 
 effectsFromBits : Int -> Effects
 effectsFromBits b = effectsOf (V.filter (\e -> hasEffect (Effects b) e) allEffects)
@@ -156,12 +154,12 @@ ansiCase i =
   in (want, got, snd paletteText)
 
 runCase : Int -> (List String, List String, Int)
-runCase i =
-  let
+runCase i
+  | fst kind == 0 = styleCase (snd kind)
+  | fst kind == 1 = paletteCase (snd kind)
+  | otherwise = ansiCase (snd kind)
+  where
     kind = num i 1
-  in if fst kind == 0
-    then styleCase (snd kind)
-    else if fst kind == 1 then paletteCase (snd kind) else ansiCase (snd kind)
 
 -- The number of cases from `i` on, and those where the port differs:
 -- (expected, actual), last first.

@@ -46,9 +46,9 @@ readColor i =
         then let n = num (snd kind) 2 in (Just (Ansi256 (fst n)), snd n)
         else let
           r = num (snd kind) 2
-        in let
           g = num (snd r) 2
-        in let b = num (snd g) 2 in (Just (Rgb (fst r) (fst g) (fst b)), snd b)
+          b = num (snd g) 2
+        in (Just (Rgb (fst r) (fst g) (fst b)), snd b)
 
 effectsFromBits : Int -> Effects
 effectsFromBits b = effectsOf (V.filter (\e -> hasEffect (Effects b) e) allEffects)
@@ -73,43 +73,24 @@ styleCase : Int -> (List String, List String, Int)
 styleCase i =
   let
     fg = readColor i
-  in let
     bg = readColor (snd fg)
-  in let
     ul = readColor (snd bg)
-  in let
     effects = num (snd ul) 2
-  in let
     other = num (snd effects) 2
-  in let
     es = effectsFromBits (fst effects)
-  in let
     os = effectsFromBits (fst other)
-  in let
     s = withEffects es (withUnderlineColor (fst ul) (withBg (fst bg) (withFg (fst fg) style)))
-  in let
     rendered = str (snd other)
-  in let
     resetText = str (snd rendered)
-  in let
     alternate = str (snd resetText)
-  in let
     isPlainFlag = num (snd alternate) 1
-  in let
     debug = str (snd isPlainFlag)
-  in let
     contains = num (snd debug) 1
-  in let
     inserted = num (snd contains) 2
-  in let
     removed = num (snd inserted) 2
-  in let
     ored = num (snd removed) 2
-  in let
     subbed = num (snd ored) 2
-  in let
     names = str (snd subbed)
-  in let
     want =
       #[
         fst rendered,
@@ -121,7 +102,6 @@ styleCase i =
         "${fst inserted} ${fst removed} ${fst ored} ${fst subbed}",
         fst names
       ]
-  in let
     got =
       #[
         render s,
@@ -140,9 +120,7 @@ paletteCase : Int -> (List String, List String, Int)
 paletteCase i =
   let
     n = num i 2
-  in let
     expected = num (snd n) 1
-  in let
     got =
       case ansiFromIndex (fst n) of
         Just a -> ansiIndex a
@@ -154,21 +132,13 @@ ansiCase : Int -> (List String, List String, Int)
 ansiCase i =
   let
     k = num i 1
-  in let
     brightened = num (snd k) 1
-  in let
     dimmedIndex = num (snd brightened) 1
-  in let
     brightFlag = num (snd dimmedIndex) 1
-  in let
     onText = str (snd brightFlag)
-  in let
     onDefaultText = str (snd onText)
-  in let
     paletteText = str (snd onDefaultText)
-  in let
     a = ansiAt (fst k)
-  in let
     want =
       #[
         "${fst brightened} ${fst dimmedIndex} ${fst brightFlag}",
@@ -176,7 +146,6 @@ ansiCase i =
         fst onDefaultText,
         fst paletteText
       ]
-  in let
     got =
       #[
         "${ansiIndex (bright True a)} ${ansiIndex (bright False a)} ${flag (isBright a)}",
@@ -217,9 +186,7 @@ examples : () -> () ! Test
 examples u =
   let
     warning = bold (withFg (Just (Ansi Red)) style)
-  in let
     a = assertEq (paint warning "careful") "\U0000001B[1m\U0000001B[31mcareful\U0000001B[0m" "paint"
-  in let
     b = assertEq (paint style "plain") "plain" "plain"
   in assertEq (effectsDebug (effectsOf (V.fromList #[
     Effect.Italic,

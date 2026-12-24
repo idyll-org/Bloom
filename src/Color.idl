@@ -90,9 +90,8 @@ ansiFromIndex i
 @pub
 bright : Bool -> AnsiColor -> AnsiColor
 bright yes c =
-  let
-    i = ansiIndex c
-    j = if yes and i < 8 then i + 8 else if not yes and i >= 8 then i - 8 else i
+  let i = ansiIndex c
+      j = if yes and i < 8 then i + 8 else if not yes and i >= 8 then i - 8 else i
   in V.getOr c ansiColors j
 
 -- Whether `c` is one of the eight bright colours.

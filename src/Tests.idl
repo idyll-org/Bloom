@@ -107,7 +107,7 @@ styleCase i =
           effectsDebug es,
           "${flag (containsEffects es os)}",
           "${bitsOf (insertEffects es os)} ${bitsOf (removeEffects es os)}" ++ " ${bitsOf (effectsOfStyle (addEffects os s))} ${bitsOf (effectsOfStyle (subEffects os s))}",
-          S.join "," (V.toList (V.map (\e -> effectsDebug (effectSet e)) (effectsList es)))
+          es |> effectsList |> V.map (\e -> effectsDebug (effectSet e)) |> V.toList |> S.join ","
         ]
   in (want, got, snd names)
 

@@ -1,4 +1,4 @@
--- anstyle: styles for terminal text -- colours and effects -- and the ANSI
+-- Bloom: styles for terminal text -- colours and effects -- and the ANSI
 -- escape sequences that turn them on and off. A port of Rust's `anstyle`
 -- crate, version 1.0.14.
 --

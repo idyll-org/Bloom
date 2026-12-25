@@ -1,4 +1,4 @@
-# bloom
+# Bloom
 
 Styles for terminal text — colours and effects — and the ANSI escape sequences
 that turn them on and off, for [Idyll](https://github.com/idyll-org/Idyll).
@@ -38,9 +38,8 @@ warning = bold (withFg (Just (Ansi Red)) style)
 
 main : () -> () ! Console
 main u =
-  let
-    a = putStrLn (paint warning "careful")                           -- "\U1B[1m\U1B[31mcareful\U1B[0m"
-  in putStrLn (render warning ++ "careful" ++ renderReset warning)  -- the same
+  let _ = putStrLn (paint warning "careful") -- "\u{1b}[1m\u{1b}[31mcareful\u{1b}[0m"
+  in putStrLn (render warning ++ "careful" ++ renderReset warning) -- the same
 ```
 
 ### Colours
@@ -72,7 +71,8 @@ them.
 | `hasEffect`, `containsEffects`, `isPlainEffects` | test one |
 | `insertEffects`, `removeEffects`, `setEffects es other enable` | change one |
 | `effectsList es` | its effects, in order, as a `Vector` |
-| `renderEffects es` | the sequences that turn them on |
+| `renderEffects es`, `renderEffect e` | the sequences that turn them on |
+| `allEffects`, `effectName e` | every effect, and what one is called |
 | `effectsDebug es` | `"Effects(BOLD \| ITALIC)"`, as the crate prints it |
 
 ### Styles
@@ -92,7 +92,8 @@ To write one out:
 - `render s` turns the style on;
 - `renderReset s` turns it off again, and is empty for a plain style;
 - `reset` is the bare off sequence;
-- `paint s text` wraps `text` in both.
+- `paint s text` wraps `text` in both;
+- `isPlain s` is `True` for a style that turns nothing on.
 
 The crate's `Style::underline` is called `underlined` here, so that it is not
 confused with the `underline` field.

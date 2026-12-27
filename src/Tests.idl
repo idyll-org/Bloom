@@ -12,9 +12,10 @@ use Bloom.Color.AnsiColor.*
 use Bloom.Color.Color.*
 use Bloom.Effects.*
 use Bloom.Style.*
+use Std.Maybe (withDefault)
 
 byte : Int -> Int
-byte i = Std.Maybe.withDefault 0 (S.byteAt cases i)
+byte i = withDefault 0 (S.byteAt cases i)
 
 @terminating
 numFrom : Int -> Int -> Int -> Int -> Int
@@ -31,7 +32,7 @@ str : Int -> (String, Int)
 str i = let len = fst (num i 3) in (S.slice cases (i + 3) (i + 3 + len), i + 3 + len)
 
 ansiAt : Int -> AnsiColor
-ansiAt i = Std.Maybe.withDefault Black (ansiFromIndex i)
+ansiAt i = withDefault Black (ansiFromIndex i)
 
 -- A colour, perhaps, and where it ends.
 readColor : Int -> (Maybe Color, Int)
